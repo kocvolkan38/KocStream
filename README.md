@@ -51,7 +51,20 @@ Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirm
 2. `.dmg` dosyasına çift tıklayın ve **KocStream** simgesini **Applications (Uygulamalar)** klasörüne sürükleyip bırakın.
 3. **Uygulamalar** klasöründen **KocStream**'i açın; uygulama sağ üst menü çubuğunda belirecektir.
 
-> **macOS İlk Açılış Notu:** Açık kaynaklı ve ücretsiz bir proje olduğu için Apple Developer imzası bulunmaz. İlk açılışta *"Geliştirici doğrulanamıyor"* uyarısı çıkarsa **Sistem Ayarları → Gizlilik ve Güvenlik** sayfasının en altında **KocStream → Yine de Aç** seçeneğine tıklamanız yeterlidir.
+### İlk Açılışta `"KocStream" Açılmadı` Uyarısı Çıkarsa
+
+**KocStream** tamamen ücretsiz ve açık kaynaklı bir projedir; yıllık ücretli Apple Developer sertifikasıyla imzalanmadığı (*notarize* edilmediği) için macOS internetten indirilen tüm imzasız uygulamalarda olduğu gibi ilk açılışta güvenlik uyarısı gösterir. Uygulamanın tüm kaynak kodları bu repoda açıkça incelenebilir veya aşağıda anlatıldığı gibi kendi bilgisayarınızda derlenebilir.
+
+Uygulamayı ilk kez açmak için (tek seferlik):
+
+1. Ekranda çıkan **"KocStream" Açılmadı** uyarısında **"Bitti"** butonuna basın *(**Çöp Sepeti'ne Taşı** demeyin)*.
+2. **Sistem Ayarları → Gizlilik ve Güvenlik** sayfasını açıp en aşağı kaydırın.
+3. *"KocStream, Mac'inizi korumak için engellendi"* yazısının yanındaki **"Yine de Aç"** butonuna tıklayın ve Mac parolanızla veya Touch ID ile onaylayın.
+
+> **Alternatif (Terminal ile tek satır):**
+> ```bash
+> xattr -cr /Applications/KocStream.app
+> ```
 
 ---
 
