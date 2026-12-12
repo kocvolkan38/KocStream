@@ -4,6 +4,12 @@
 
 Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirmez — Apple'ın yerleşik **ScreenCaptureKit**, **Metal GPU**, **CoreGraphics Virtual Display** ve **Network.framework** altyapılarını kullanır.
 
+<p align="center">
+  <img src="docs/screenshot-main.png" alt="KocStream Üst Menü Çubuğu" width="320" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshot-advanced.png" alt="KocStream Gelişmiş Ayarlar" width="305" />
+</p>
+
 ---
 
 ## Özellikler
