@@ -53,7 +53,7 @@ Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirm
 
 ### İlk Açılışta `"KocStream" Açılmadı` Uyarısı Çıkarsa
 
-**KocStream** tamamen ücretsiz ve açık kaynaklı bir projedir; yıllık ücretli Apple Developer sertifikasıyla imzalanmadığı (*notarize* edilmediği) için macOS internetten indirilen tüm imzasız uygulamalarda olduğu gibi ilk açılışta güvenlik uyarısı gösterir. Uygulamanın tüm kaynak kodları bu repoda açıkça incelenebilir veya aşağıda anlatıldığı gibi kendi bilgisayarınızda derlenebilir.
+**KocStream** tamamen ücretsiz ve açık kaynaklı bir projedir; Apple Developer sertifikasıyla imzalanmadığı (*notarize* edilmediği) için macOS internetten indirilen tüm imzasız uygulamalarda olduğu gibi ilk açılışta güvenlik uyarısı gösterir. Uygulamanın tüm kaynak kodları bu repoda açıkça incelenebilir veya aşağıda anlatıldığı gibi kendi bilgisayarınızda derlenebilir.
 
 Uygulamayı ilk kez açmak için (tek seferlik):
 
