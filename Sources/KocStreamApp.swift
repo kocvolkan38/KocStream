@@ -43,10 +43,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateStatusIcon(isRunning: Bool) {
         guard let button = statusItem.button else { return }
-        let symbolName = isRunning ? "display.2" : "display"
-        let img = NSImage(systemSymbolName: symbolName, accessibilityDescription: "KocStream")
-        img?.isTemplate = true
-        button.image = img
+        if let url = Bundle.main.url(forResource: "MenuBarIcon", withExtension: "png"),
+           let img = NSImage(contentsOf: url) {
+            img.isTemplate = true
+            img.size = NSSize(width: 22, height: 18)
+            button.image = img
+            button.appearsDisabled = false
+        } else {
+            let symbolName = isRunning ? "display.2" : "display"
+            let img = NSImage(systemSymbolName: symbolName, accessibilityDescription: "KocStream")
+            img?.isTemplate = true
+            button.image = img
+        }
     }
 
     @objc private func statusBarClicked(_ sender: NSStatusBarButton) {

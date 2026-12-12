@@ -73,11 +73,21 @@ struct MenuBarView: View {
         HStack(spacing: 10) {
             ZStack {
                 Circle()
-                    .fill(manager.isRunning ? Color.green.opacity(0.18) : Color.secondary.opacity(0.14))
-                    .frame(width: 34, height: 34)
-                Image(systemName: manager.isRunning ? "display.2" : "display")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(manager.isRunning ? .green : .secondary)
+                    .fill(manager.isRunning ? Color.green.opacity(0.18) : Color.primary.opacity(0.08))
+                    .frame(width: 36, height: 36)
+                if let url = Bundle.main.url(forResource: "HeaderLogo", withExtension: "png"),
+                   let nsImg = NSImage(contentsOf: url) {
+                    Image(nsImage: nsImg)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 22, height: 22)
+                        .foregroundStyle(manager.isRunning ? Color.green : Color.primary)
+                } else {
+                    Image(systemName: manager.isRunning ? "display.2" : "display")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(manager.isRunning ? .green : .primary)
+                }
             }
 
             VStack(alignment: .leading, spacing: 2) {
@@ -230,13 +240,37 @@ struct MenuBarView: View {
                 Text("Çözünürlük")
                     .font(.subheadline)
                     .frame(width: labelWidth, alignment: .leading)
-                Picker("", selection: $manager.selectedResolutionIndex) {
+                Menu {
                     ForEach(Array(manager.availableResolutions.enumerated()), id: \.offset) { idx, preset in
-                        Text(preset.label(portrait: manager.effectivePortrait)).tag(idx)
+                        Button(action: { manager.selectedResolutionIndex = idx }) {
+                            if idx == manager.selectedResolutionIndex {
+                                Label(preset.label(portrait: manager.effectivePortrait), systemImage: "checkmark")
+                            } else {
+                                Text(preset.label(portrait: manager.effectivePortrait))
+                            }
+                        }
                     }
+                } label: {
+                    HStack {
+                        Text(manager.activeResolutionPreset.label(portrait: manager.effectivePortrait))
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Color.primary)
+                            .lineLimit(1)
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(Color.secondary)
+                    }
+                    .padding(.horizontal, 10)
+                    .frame(width: controlWidth, height: 28)
+                    .background(
+                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                            .fill(Color.primary.opacity(0.08))
+                    )
+                    .contentShape(Rectangle())
                 }
-                .labelsHidden()
-                .pickerStyle(.menu)
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
                 .frame(width: controlWidth)
             }
         }
