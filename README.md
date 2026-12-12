@@ -41,7 +41,17 @@ Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirm
 
 ---
 
-## Kurulum ve Derleme
+## Kolay Kurulum (Terminal Gerektirmez)
+
+1. [**Releases sayfasından**](https://github.com/kocvolkan38/KocStream/releases/latest) **`KocStream-v1.0.0-arm64.dmg`** (veya `.zip`) dosyasını indirin.
+2. `.dmg` dosyasına çift tıklayın ve **KocStream** simgesini **Applications (Uygulamalar)** klasörüne sürükleyip bırakın.
+3. **Uygulamalar** klasöründen **KocStream**'i açın; uygulama sağ üst menü çubuğunda belirecektir.
+
+> **macOS İlk Açılış Notu:** Açık kaynaklı ve ücretsiz bir proje olduğu için Apple Developer imzası bulunmaz. İlk açılışta *"Geliştirici doğrulanamıyor"* uyarısı çıkarsa **Sistem Ayarları → Gizlilik ve Güvenlik** sayfasının en altında **KocStream → Yine de Aç** seçeneğine tıklamanız yeterlidir.
+
+---
+
+## Geliştiriciler İçin: Kaynak Koddan Derleme
 
 ```bash
 git clone https://github.com/kocvolkan38/KocStream.git
