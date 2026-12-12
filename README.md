@@ -4,12 +4,6 @@
 
 Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirmez — Apple'ın yerleşik **ScreenCaptureKit**, **Metal GPU**, **CoreGraphics Virtual Display** ve **Network.framework** altyapılarını kullanır.
 
-<p align="center">
-  <img src="docs/screenshot-main.png" alt="KocStream Üst Menü Çubuğu" width="320" />
-  &nbsp;&nbsp;
-  <img src="docs/screenshot-advanced.png" alt="KocStream Gelişmiş Ayarlar" width="305" />
-</p>
-
 ---
 
 ## Özellikler
@@ -49,7 +43,7 @@ Harici hiçbir sunucu, bulut servisi veya üçüncü parti kütüphane gerektirm
 
 ## Kolay Kurulum (Terminal Gerektirmez)
 
-1. [**Releases sayfasından**](https://github.com/kocvolkan38/KocStream/releases/latest) **`KocStream-v1.0.0-arm64.dmg`** (veya `.zip`) dosyasını indirin.
+1. [**Releases sayfasından**](https://github.com/kocvolkan38/KocStream/releases/latest) **`KocStream-v1.0.1-arm64.dmg`** (veya `.zip`) dosyasını indirin.
 2. `.dmg` dosyasına çift tıklayın ve **KocStream** simgesini **Applications (Uygulamalar)** klasörüne sürükleyip bırakın.
 3. **Uygulamalar** klasöründen **KocStream**'i açın; uygulama sağ üst menü çubuğunda belirecektir.
 

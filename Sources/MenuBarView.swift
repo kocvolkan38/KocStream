@@ -1,8 +1,45 @@
 import SwiftUI
 import AppKit
 
+private struct FullWidthSegmentedControl<T: Hashable>: View {
+    let items: [T]
+    let title: (T) -> String
+    @Binding var selection: T
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(items, id: \.self) { item in
+                let isSelected = (selection == item)
+                Button(action: { selection = item }) {
+                    Text(title(item))
+                        .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
+                        .foregroundStyle(isSelected ? Color.white : Color.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 24)
+                        .background(
+                            RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                .fill(isSelected ? Color.accentColor : Color.clear)
+                        )
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(2)
+        .background(
+            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                .fill(Color.primary.opacity(0.08))
+        )
+    }
+}
+
 struct MenuBarView: View {
     @ObservedObject var manager: StreamManager
+
+    private let labelWidth: CGFloat = 80
+    private let controlWidth: CGFloat = 240
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -145,62 +182,54 @@ struct MenuBarView: View {
 
     private var displaySection: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Picker("", selection: $manager.arrangementMode) {
-                ForEach(DisplayArrangementMode.allCases) { mode in
-                    Text(mode.title).tag(mode)
-                }
-            }
-            .labelsHidden()
-            .pickerStyle(.segmented)
+            FullWidthSegmentedControl(
+                items: DisplayArrangementMode.allCases,
+                title: { $0.title },
+                selection: $manager.arrangementMode
+            )
 
             if manager.arrangementMode == .extend {
                 HStack(spacing: 8) {
                     Text("Konum")
                         .font(.subheadline)
-                        .frame(width: 82, alignment: .leading)
-                    Picker("", selection: $manager.displayPosition) {
-                        ForEach(DisplayPosition.allCases) { pos in
-                            Text(pos.title).tag(pos)
-                        }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.segmented)
-                    .frame(maxWidth: .infinity)
+                        .frame(width: labelWidth, alignment: .leading)
+                    FullWidthSegmentedControl(
+                        items: DisplayPosition.allCases,
+                        title: { $0.title },
+                        selection: $manager.displayPosition
+                    )
+                    .frame(width: controlWidth)
                 }
             }
 
             HStack(spacing: 8) {
                 Text("Yön")
                     .font(.subheadline)
-                    .frame(width: 82, alignment: .leading)
-                Picker("", selection: $manager.orientationMode) {
-                    ForEach(OrientationMode.allCases) { mode in
-                        Text(mode.title).tag(mode)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .frame(maxWidth: .infinity)
+                    .frame(width: labelWidth, alignment: .leading)
+                FullWidthSegmentedControl(
+                    items: OrientationMode.allCases,
+                    title: { $0.title },
+                    selection: $manager.orientationMode
+                )
+                .frame(width: controlWidth)
             }
 
             HStack(spacing: 8) {
                 Text("Oran")
                     .font(.subheadline)
-                    .frame(width: 82, alignment: .leading)
-                Picker("", selection: $manager.aspectRatio) {
-                    ForEach(AspectRatioPreset.allCases) { preset in
-                        Text(preset.rawValue).tag(preset)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .frame(maxWidth: .infinity)
+                    .frame(width: labelWidth, alignment: .leading)
+                FullWidthSegmentedControl(
+                    items: AspectRatioPreset.allCases,
+                    title: { $0.rawValue },
+                    selection: $manager.aspectRatio
+                )
+                .frame(width: controlWidth)
             }
 
             HStack(spacing: 8) {
                 Text("Çözünürlük")
                     .font(.subheadline)
-                    .frame(width: 82, alignment: .leading)
+                    .frame(width: labelWidth, alignment: .leading)
                 Picker("", selection: $manager.selectedResolutionIndex) {
                     ForEach(Array(manager.availableResolutions.enumerated()), id: \.offset) { idx, preset in
                         Text(preset.label(portrait: manager.effectivePortrait)).tag(idx)
@@ -208,7 +237,7 @@ struct MenuBarView: View {
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(width: controlWidth)
             }
         }
     }
@@ -218,30 +247,25 @@ struct MenuBarView: View {
             HStack(spacing: 8) {
                 Text("FPS")
                     .font(.subheadline)
-                    .frame(width: 82, alignment: .leading)
-                Picker("", selection: $manager.fps) {
-                    ForEach(StreamManager.fpsOptions, id: \.self) { fps in
-                        Text("\(fps)").tag(fps)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .frame(maxWidth: .infinity)
+                    .frame(width: labelWidth, alignment: .leading)
+                FullWidthSegmentedControl(
+                    items: StreamManager.fpsOptions,
+                    title: { "\($0)" },
+                    selection: $manager.fps
+                )
+                .frame(width: controlWidth)
             }
 
             HStack(spacing: 8) {
                 Text("Kalite")
                     .font(.subheadline)
-                    .frame(width: 74, alignment: .leading)
-                Picker("", selection: $manager.quality) {
-                    ForEach(QualityPreset.allCases) { q in
-                        Text(q.title).tag(q)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .controlSize(.small)
-                .frame(maxWidth: .infinity)
+                    .frame(width: labelWidth, alignment: .leading)
+                FullWidthSegmentedControl(
+                    items: QualityPreset.allCases,
+                    title: { $0.title },
+                    selection: $manager.quality
+                )
+                .frame(width: controlWidth)
             }
 
             HStack {
